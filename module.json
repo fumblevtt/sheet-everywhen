@@ -1,0 +1,22 @@
+{
+  "id": "everywhen",
+  "title": "Everywhen",
+  "version": "1.0.0",
+  "description": "An unofficial fan-made Everywhen hero sheet. Not affiliated with Filigree Forge or Simon Washbourne.",
+  "authors": ["sheet-everywhen contributors"],
+  "esmodule": "dist/index.js",
+  "styles": ["dist/index.css"],
+  "license": "MIT",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ]
+}

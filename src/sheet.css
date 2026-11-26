@@ -1,0 +1,1067 @@
+@import './fonts.css';
+
+/* Everything is scoped to .ew-sheet / .ew-chat / .ew-dialog, the host page stays untouched. */
+.ew-sheet,
+.ew-chat,
+.ew-dialog {
+  --ew-ink: #1c1a22;
+  --ew-paper: #fff;
+  --ew-panel: #f3f1f6;
+  --ew-field: #fff;
+  --ew-line: #d5d0de;
+  --ew-muted: #6c6677;
+  --ew-accent: #6b3fd0;
+  --ew-accent-soft: #ebe4fb;
+  --ew-red: #c22a32;
+  --ew-red-soft: #fbe3e4;
+  --ew-green: #1e7a4b;
+  --ew-band: #1c1a22;
+  --ew-head: 'Oxanium', 'Eurostile', 'Segoe UI', sans-serif;
+  color: var(--ew-ink);
+  font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+
+/* The host sets data-theme on <html>. */
+:root[data-theme='dark'] :is(.ew-sheet, .ew-chat, .ew-dialog) {
+  --ew-ink: #ece9f2;
+  --ew-paper: #1d1b22;
+  --ew-panel: #27242e;
+  --ew-field: #1d1b22;
+  --ew-line: #403b4b;
+  --ew-muted: #a49eaf;
+  --ew-accent: #a98bf0;
+  --ew-accent-soft: #352b4d;
+  --ew-red: #ff7a80;
+  --ew-red-soft: #46242a;
+  --ew-green: #6fd39e;
+  --ew-band: #352c4f;
+}
+
+.ew-sheet {
+  display: grid;
+  gap: 24px;
+  padding: 4px;
+  font-size: 15px;
+}
+
+.ew-sheet *,
+.ew-sheet *::before,
+.ew-sheet *::after {
+  box-sizing: border-box;
+}
+
+.ew-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 880px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ew-paper);
+  box-shadow: 0 1px 10px rgb(0 0 0 / 18%);
+}
+
+/* Header: the name on an ink band, like the book's chapter rules. */
+.ew-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(-60deg, transparent 0 14px, rgb(255 255 255 / 5%) 14px 22px),
+    var(--ew-band);
+  color: #fff;
+}
+
+.ew-wordmark {
+  font-family: var(--ew-head);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.ew-wordmark b {
+  color: #b99cff;
+  font-weight: 700;
+}
+
+.ew-name {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ew-name span {
+  color: rgb(255 255 255 / 60%);
+  font-family: var(--ew-head);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ew-sheet .ew-name input {
+  flex: 1;
+  border-bottom: 1px solid rgb(255 255 255 / 30%);
+  color: #fff;
+  font-family: var(--ew-head);
+  font-size: 24px;
+  font-weight: 600;
+  -webkit-text-fill-color: #fff;
+}
+
+.ew-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.ew-grid--top {
+  grid-template-columns: 1fr 1fr 1.3fr;
+  align-items: stretch;
+}
+
+.ew-grid--halves {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.ew-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ew-grow {
+  flex: 1;
+}
+
+/* Cards */
+.ew-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  background: var(--ew-panel);
+}
+
+.ew-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--ew-ink);
+  font-family: var(--ew-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ew-card__title::before {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ew-accent);
+  content: '';
+}
+
+.ew-card ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Inputs */
+/* Zero specificity, so every component rule below wins over the reset. */
+.ew-sheet :where(input:not([type='radio']), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ew-ink);
+  font-family: inherit;
+  font-size: 15px;
+  -webkit-text-fill-color: var(--ew-ink);
+}
+
+.ew-sheet :where(input[type='text']) {
+  border-bottom: 1px solid var(--ew-line);
+}
+
+.ew-sheet :where(input[type='number']) {
+  font-family: var(--ew-head);
+  font-weight: 600;
+  text-align: center;
+  appearance: textfield;
+}
+
+.ew-sheet input[type='number']::-webkit-inner-spin-button,
+.ew-sheet input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.ew-sheet :where(textarea) {
+  flex: 1;
+  min-height: 72px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--ew-field);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.ew-sheet :is(input, textarea, select, button):focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 1px;
+}
+
+.ew-sheet :disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.ew-sheet ::placeholder {
+  color: var(--ew-muted);
+  opacity: 0.6;
+}
+
+/* A rating: the name rolls, the box holds the number. */
+.ew-ratings li,
+.ew-careers li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ew-test {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--ew-ink);
+  cursor: pointer;
+  font-family: var(--ew-head);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ew-test:enabled:hover {
+  color: var(--ew-accent);
+}
+
+.ew-sheet .ew-value {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid var(--ew-ink);
+  border-radius: 10px;
+  background: var(--ew-field);
+  font-size: 21px;
+}
+
+.ew-careers .ew-value {
+  flex-basis: 40px;
+  width: 40px;
+  height: 32px;
+  font-size: 18px;
+}
+
+.ew-careers input[type='text'] {
+  flex: 1;
+  font-family: var(--ew-head);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* The current career is starred, as the rules ask the player to mark it. */
+.ew-star {
+  flex: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ew-line);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.ew-star::before {
+  content: '★';
+}
+
+.ew-star[aria-pressed='true'],
+.ew-star:enabled:hover {
+  color: var(--ew-accent);
+}
+
+.ew-careers__current input[type='text'] {
+  border-bottom-color: var(--ew-accent);
+}
+
+.ew-roll {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ew-muted);
+  cursor: pointer;
+}
+
+.ew-roll:enabled:hover {
+  background: var(--ew-accent-soft);
+  color: var(--ew-accent);
+}
+
+.ew-dice {
+  width: 19px;
+  height: 19px;
+}
+
+/* Hero, Faith, Arcane and Psionic points and Credit Rating, side by side. */
+.ew-pools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 0 18px;
+}
+
+.ew-pools .ew-card__title {
+  grid-column: 1 / -1;
+}
+
+.ew-pool {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.ew-pool + .ew-pool {
+  padding-left: 18px;
+  border-left: 1px solid var(--ew-line);
+}
+
+.ew-pool--empty :is(.ew-pool__name, .ew-pool__count) {
+  opacity: 0.55;
+}
+
+.ew-pool__setup {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 12px;
+}
+
+.ew-pool__setup label {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.ew-sheet .ew-pool__setup select {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ew-line);
+  color: var(--ew-muted);
+  cursor: pointer;
+  font-family: var(--ew-head);
+  font-size: 12px;
+  -webkit-text-fill-color: var(--ew-muted);
+}
+
+.ew-sheet .ew-pool__setup input {
+  width: 2.4em;
+  padding: 0;
+  border-bottom: 1px solid var(--ew-line);
+  color: var(--ew-muted);
+  font-size: 12px;
+  -webkit-text-fill-color: var(--ew-muted);
+}
+
+.ew-credit {
+  grid-template-rows: auto auto;
+  align-content: start;
+}
+
+.ew-credit .ew-pool__name {
+  align-self: center;
+}
+
+.ew-credit .ew-chip {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.ew-pool__name {
+  font-family: var(--ew-head);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ew-pool__count {
+  display: flex;
+  align-items: baseline;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 14px;
+}
+
+.ew-pool__count b {
+  color: var(--ew-ink);
+  font-size: 16px;
+}
+
+.ew-pips {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-content: start;
+  gap: 4px;
+}
+
+.ew-pip {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 2px solid var(--ew-accent);
+  border-radius: 50%;
+  background: var(--ew-field);
+  cursor: pointer;
+}
+
+.ew-pip--on {
+  background: var(--ew-accent);
+}
+
+.ew-pip--extra {
+  border-style: dashed;
+}
+
+/* Lifeblood and resolve */
+.ew-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 16px;
+}
+
+.ew-track .ew-card__title {
+  grid-column: 1 / -1;
+}
+
+.ew-track--dying,
+.ew-track--dead {
+  box-shadow: inset 0 0 0 2px var(--ew-red);
+}
+
+.ew-track__max {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+}
+
+.ew-track__total {
+  display: grid;
+  place-content: center;
+  width: 64px;
+  height: 52px;
+  border: 2px solid var(--ew-ink);
+  border-radius: 12px;
+  background: var(--ew-field);
+  font-family: var(--ew-head);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.ew-track__max label {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: 4px;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ew-sheet .ew-track__max input {
+  width: 2.4em;
+  padding: 0;
+  border-bottom: 1px solid var(--ew-line);
+  color: var(--ew-muted);
+  font-size: 12px;
+  -webkit-text-fill-color: var(--ew-muted);
+}
+
+.ew-track__rows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.ew-track__critical {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ew-track__critical small {
+  color: var(--ew-red);
+  font-family: var(--ew-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ew-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* The marks are drawn the way the book records damage: / fatigue, X normal, struck X lasting. */
+.ew-box {
+  --slash: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1.2px),
+    currentcolor calc(50% - 1.2px) calc(50% + 1.2px),
+    transparent calc(50% + 1.2px)
+  );
+  --backslash: linear-gradient(
+    to top right,
+    transparent calc(50% - 1.2px),
+    currentcolor calc(50% - 1.2px) calc(50% + 1.2px),
+    transparent calc(50% + 1.2px)
+  );
+  --strike: linear-gradient(
+    transparent calc(50% - 1.2px),
+    currentcolor calc(50% - 1.2px) calc(50% + 1.2px),
+    transparent calc(50% + 1.2px)
+  );
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border: 2px solid var(--ew-ink);
+  border-radius: 6px;
+  background-color: var(--ew-field);
+  background-origin: content-box;
+  background-repeat: no-repeat;
+}
+
+.ew-boxes--critical .ew-box {
+  border-color: var(--ew-red);
+}
+
+.ew-box--fatigue {
+  color: var(--ew-muted);
+  background-image: var(--slash);
+}
+
+.ew-box--normal {
+  color: var(--ew-red);
+  background-image: var(--slash), var(--backslash);
+}
+
+.ew-box--lasting {
+  color: var(--ew-red);
+  background-color: var(--ew-red-soft);
+  background-image: var(--slash), var(--backslash), var(--strike);
+}
+
+.ew-track__controls {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ew-sheet .ew-track__amount {
+  width: 44px;
+  height: 30px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 8px;
+  background: var(--ew-field);
+  font-size: 15px;
+}
+
+.ew-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 999px;
+  background: var(--ew-field);
+  color: var(--ew-ink);
+  cursor: pointer;
+  font-family: var(--ew-head);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ew-chip:enabled:hover {
+  border-color: var(--ew-accent);
+  color: var(--ew-accent);
+}
+
+.ew-chip .ew-box {
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-width: 1.5px;
+  border-radius: 4px;
+}
+
+.ew-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ew-accent-soft);
+  font-family: var(--ew-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ew-chip--urgent {
+  border-color: var(--ew-red);
+  color: var(--ew-red);
+}
+
+.ew-badge--dying,
+.ew-badge--dead {
+  background: var(--ew-red);
+  color: var(--ew-paper);
+}
+
+/* Weapons and armour */
+.ew-arms table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.ew-arms th {
+  padding: 0 4px 4px;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ew-arms th:first-child {
+  width: 30%;
+}
+
+.ew-arms td {
+  padding: 2px;
+}
+
+.ew-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ew-sheet .ew-arms select {
+  border-bottom: 1px solid var(--ew-line);
+  cursor: pointer;
+}
+
+/* Quick reference, from the foot of the printed sheet. */
+.ew-reference {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ew-panel);
+  font-family: var(--ew-head);
+  font-size: 12px;
+}
+
+.ew-reference ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ew-reference li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ew-field);
+  color: var(--ew-muted);
+}
+
+.ew-reference li b {
+  color: var(--ew-ink);
+}
+
+.ew-reference ol + ol li:not(:last-child)::after {
+  margin-left: 8px;
+  color: var(--ew-accent);
+  content: '›';
+}
+
+.ew-note textarea {
+  min-height: 84px;
+}
+
+.ew-notes {
+  min-height: 640px;
+}
+
+.ew-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ew-sheet > .ew-error {
+  position: sticky;
+  bottom: 0;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--ew-red);
+  border-radius: 8px;
+  background: var(--ew-paper);
+  color: var(--ew-red);
+}
+
+/* Roll dialog */
+.ew-dialog {
+  /* The host's CSS reset removes the browser's centering of modal dialogs. */
+  margin: auto;
+  width: min(92vw, 440px);
+  padding: 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ew-paper);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+}
+
+.ew-dialog::backdrop {
+  background: rgb(20 16 30 / 45%);
+}
+
+.ew-dialog h2 {
+  margin: 0 0 14px;
+  font-family: var(--ew-head);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ew-dialog__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ew-dialog label,
+.ew-dialog legend {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The dialog sits inside .ew-sheet, so this has to outrank the sheet's borderless inputs. */
+.ew-sheet .ew-dialog :is(select, input[type='number']) {
+  height: 34px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 8px;
+  background: var(--ew-field);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.ew-dialog__dice {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.ew-dialog__dice legend {
+  margin-bottom: 4px;
+}
+
+.ew-dialog__dice label {
+  position: relative;
+  flex: 1;
+}
+
+.ew-dialog__dice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.ew-dialog__dice span {
+  display: grid;
+  place-content: center;
+  height: 34px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 8px;
+  color: var(--ew-ink);
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.ew-dialog__dice .ew-penalty span {
+  color: var(--ew-red);
+}
+
+.ew-dialog__dice .ew-bonus span {
+  color: var(--ew-green);
+}
+
+.ew-dialog__dice input:checked + span {
+  border-color: var(--ew-accent);
+  background: var(--ew-accent-soft);
+}
+
+.ew-dialog__dice input:focus-visible + span {
+  outline: 2px solid var(--ew-accent);
+}
+
+.ew-dialog__summary {
+  margin: 14px 0 0;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+}
+
+.ew-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ew-dialog__actions button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 999px;
+  background: var(--ew-field);
+  color: var(--ew-ink);
+  cursor: pointer;
+  font-family: var(--ew-head);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ew-dialog__actions .ew-primary {
+  border-color: var(--ew-accent);
+  background: var(--ew-accent);
+  color: var(--ew-paper);
+}
+
+/* Chat */
+.ew-chat {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ew-panel);
+  font-size: 15px;
+}
+
+.ew-chat__label,
+.ew-chat__result,
+.ew-outcome {
+  margin: 0;
+}
+
+.ew-chat__label {
+  font-family: var(--ew-head);
+  font-weight: 700;
+}
+
+.ew-chat__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-family: var(--ew-head);
+}
+
+.ew-chat__result strong {
+  font-size: 24px;
+}
+
+.ew-chat__dice {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.ew-die {
+  display: inline-grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ew-ink);
+  border-radius: 6px;
+  background: var(--ew-paper);
+  font-weight: 700;
+}
+
+.ew-die--dropped {
+  border-style: dashed;
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.ew-chat__note {
+  margin: 4px 0 0;
+  color: var(--ew-muted);
+  font-size: 13px;
+}
+
+.ew-chat__target,
+.ew-chat__step {
+  color: var(--ew-muted);
+}
+
+.ew-outcome {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--ew-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ew-outcome--success,
+.ew-outcome--automaticSuccess {
+  background: var(--ew-green);
+  color: var(--ew-paper);
+}
+
+.ew-outcome--mighty {
+  background: linear-gradient(90deg, var(--ew-accent), var(--ew-green));
+  color: var(--ew-paper);
+}
+
+.ew-outcome--failure {
+  background: var(--ew-red-soft);
+  color: var(--ew-red);
+}
+
+.ew-outcome--automaticFailure {
+  background: var(--ew-red);
+  color: var(--ew-paper);
+}
+
+/* Scale in brackets after a value: muted at the human scale 1, accented otherwise. */
+.ew-scale {
+  display: inline-flex;
+  flex: 0 0 2.6em;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--ew-line);
+  font-family: var(--ew-head);
+  font-size: 13px;
+}
+
+.ew-sheet .ew-scale input {
+  width: 1.4em;
+  padding: 0;
+  color: var(--ew-muted);
+  font-size: 13px;
+  -webkit-text-fill-color: var(--ew-muted);
+}
+
+.ew-scale--on {
+  color: var(--ew-accent);
+}
+
+.ew-sheet .ew-scale--on input {
+  color: var(--ew-accent);
+  -webkit-text-fill-color: var(--ew-accent);
+}
+
+.ew-ratings__size {
+  justify-content: flex-end;
+  margin-top: 2px;
+  color: var(--ew-muted);
+  font-family: var(--ew-head);
+  font-size: 13px;
+}
+
+.ew-dialog__wide {
+  grid-column: 1 / -1;
+}
+
+.ew-sheet .ew-dialog input[type='text'] {
+  height: 34px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ew-line);
+  border-radius: 8px;
+  background: var(--ew-field);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
