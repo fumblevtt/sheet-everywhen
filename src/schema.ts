@@ -2,10 +2,8 @@ import { Type, type Static, type TSchema } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
 
 const text = () => Type.String({ default: '' });
-/** Attributes and combat abilities: −1 is the lowest a hero may buy down to, 6 is mythic. */
 const rating = () => Type.Integer({ minimum: -1, maximum: 6, default: 0 });
 const count = () => Type.Integer({ minimum: 0, maximum: 99, default: 0 });
-/** Scale 1 is human; 0 is tiny, 2 and up are vehicles, giants and superheroes. */
 const scale = () => Type.Integer({ minimum: 0, maximum: 6, default: 1 });
 const bonus = () => Type.Integer({ minimum: -10, maximum: 20, default: 0 });
 /** Fixed-length rows, as printed on the sheet. */
@@ -16,22 +14,17 @@ const rows = <T extends TSchema>(item: T, length: number) =>
     default: Array.from({ length }, () => Value.Create(item)),
   });
 
-/** Damage counts; the boxes they fill follow from the maximum, see `trackMarks`. */
 const TrackSchema = Type.Object({
-  /** Boons and flaws such as Hard as Nails (+3) or Delicate (−2). */
   bonus: bonus(),
   scale: scale(),
   fatigue: count(),
   normal: count(),
   lasting: count(),
 });
-/** The maximum follows from the linked career and the bonus, see `poolMax`. */
 const pool = (current = 0) =>
   Type.Object(
     {
-      /** The career row powering Arcane, Faith or Psionic Points, −1 for none. */
       career: Type.Integer({ minimum: -1, maximum: 5 }),
-      /** Boons and flaws such as Marked by Fate (+1) or Power of the Void (+2). */
       bonus: bonus(),
       current: count(),
     },
@@ -65,7 +58,6 @@ export const EverywhenSchema = Type.Object({
     Type.Object({ name: text(), rank: Type.Integer({ minimum: 0, maximum: 6, default: 0 }) }),
     6,
   ),
-  /** The row marked as the hero's current career, −1 for none. */
   currentCareer: Type.Integer({ minimum: -1, maximum: 5, default: -1 }),
   lifeblood: TrackSchema,
   resolve: TrackSchema,
@@ -73,7 +65,6 @@ export const EverywhenSchema = Type.Object({
   faithPoints: pool(),
   arcanePoints: pool(),
   psionicPoints: pool(),
-  /** Optional Resources rules; starts at `creditBase`. */
   credit: Type.Integer({ minimum: -10, maximum: 30, default: 0 }),
   languages: text(),
   boons: text(),
@@ -85,7 +76,6 @@ export const EverywhenSchema = Type.Object({
       attack: Type.Union([Type.Literal(''), Type.Literal('melee'), Type.Literal('ranged')], {
         default: '',
       }),
-      /** As written, e.g. 'd6H+2'; see `parseDamage`. */
       damage: text(),
       notes: text(),
     }),

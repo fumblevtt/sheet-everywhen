@@ -1,4 +1,5 @@
 import { type ChatRollProps, type Roll, useLocalize } from '@fumblevtt/sdk';
+import type { ReactNode } from 'react';
 import { type Static, type TSchema, Type } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
 
@@ -30,7 +31,6 @@ function dataOf<T extends TSchema>(schema: T, roll: Roll): Static<T> | null {
 
 const signed = (value: number) => (value < 0 ? ` − ${-value}` : value > 0 ? ` + ${value}` : '');
 
-/** Every rolled die; the ones the server dropped (bonus, penalty, L and H dice) are struck through. */
 function Dice({ roll }: { roll: Roll }) {
   return (
     <span className="ew-chat__dice">
@@ -46,7 +46,7 @@ function Dice({ roll }: { roll: Roll }) {
   );
 }
 
-function RollBody({ roll }: { roll: Roll }) {
+function RollBody({ roll, children }: { roll: Roll; children: ReactNode }) {
   const t = useLocalize();
 
   const core = dataOf(CoreData, roll);
@@ -107,18 +107,14 @@ function RollBody({ roll }: { roll: Roll }) {
     );
   }
 
-  return (
-    <p className="ew-chat__result">
-      {roll.formula} {roll.dice.length > 0 && <Dice roll={roll} />} = <strong>{roll.total}</strong>
-    </p>
-  );
+  return <p className="ew-chat__result">{children}</p>;
 }
 
-export function EverywhenChatRoll({ roll }: ChatRollProps) {
+export function EverywhenChatRoll({ roll, children }: ChatRollProps) {
   return (
     <div className="ew-chat">
       <p className="ew-chat__label">{roll.label}</p>
-      <RollBody roll={roll} />
+      <RollBody roll={roll}>{children}</RollBody>
     </div>
   );
 }

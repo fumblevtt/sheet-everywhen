@@ -65,8 +65,6 @@
   "difficulty.moderate": "Normal",
   "difficulty.tough": "Hart",
   "difficulty.veryEasy": "Sehr leicht",
-  "error.roll": "{what} konnte nicht gewürfelt werden.",
-  "error.rollWithReason": "{what} konnte nicht gewürfelt werden: {reason}",
   "notes.boons": "Vorteile",
   "notes.flaws": "Nachteile",
   "notes.gear": "Ausrüstung",

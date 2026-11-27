@@ -1,6 +1,5 @@
 /* Bundled with the module, so browsers never contact a font service. See NOTICE.md. */
 
-/* Jost, latin-ext */
 @font-face {
   font-family: 'Jost';
   font-style: normal;
@@ -13,7 +12,6 @@
     U+A720-A7FF;
 }
 
-/* Jost, latin */
 @font-face {
   font-family: 'Jost';
   font-style: normal;
@@ -25,7 +23,6 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Oxanium, latin-ext */
 @font-face {
   font-family: 'Oxanium';
   font-style: normal;
@@ -38,7 +35,6 @@
     U+A720-A7FF;
 }
 
-/* Oxanium, latin */
 @font-face {
   font-family: 'Oxanium';
   font-style: normal;

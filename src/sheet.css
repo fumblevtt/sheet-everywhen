@@ -64,7 +64,6 @@
   box-shadow: 0 1px 10px rgb(0 0 0 / 18%);
 }
 
-/* Header: the name on an ink band, like the book's chapter rules. */
 .ew-header {
   display: flex;
   align-items: center;
@@ -141,7 +140,6 @@
   flex: 1;
 }
 
-/* Cards */
 .ew-card {
   display: flex;
   flex-direction: column;
@@ -180,7 +178,6 @@
   list-style: none;
 }
 
-/* Inputs */
 /* Zero specificity, so every component rule below wins over the reset. */
 .ew-sheet :where(input:not([type='radio']), textarea, select) {
   width: 100%;
@@ -237,7 +234,6 @@
   opacity: 0.6;
 }
 
-/* A rating: the name rolls, the box holds the number. */
 .ew-ratings li,
 .ew-careers li {
   display: flex;
@@ -340,7 +336,6 @@
   height: 19px;
 }
 
-/* Hero, Faith, Arcane and Psionic points and Credit Rating, side by side. */
 .ew-pools {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr);
@@ -466,7 +461,6 @@
   border-style: dashed;
 }
 
-/* Lifeblood and resolve */
 .ew-track {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -673,7 +667,6 @@
   color: var(--ew-paper);
 }
 
-/* Weapons and armour */
 .ew-arms table {
   width: 100%;
   border-collapse: collapse;
@@ -710,7 +703,6 @@
   cursor: pointer;
 }
 
-/* Quick reference, from the foot of the printed sheet. */
 .ew-reference {
   display: grid;
   gap: 6px;
@@ -765,18 +757,6 @@
   white-space: nowrap;
 }
 
-.ew-sheet > .ew-error {
-  position: sticky;
-  bottom: 0;
-  margin: 0;
-  padding: 6px 10px;
-  border: 1px solid var(--ew-red);
-  border-radius: 8px;
-  background: var(--ew-paper);
-  color: var(--ew-red);
-}
-
-/* Roll dialog */
 .ew-dialog {
   /* The host's CSS reset removes the browser's centering of modal dialogs. */
   margin: auto;
@@ -916,7 +896,6 @@
   color: var(--ew-paper);
 }
 
-/* Chat */
 .ew-chat {
   padding: 8px 10px;
   border-radius: 10px;
@@ -1014,7 +993,6 @@
   color: var(--ew-paper);
 }
 
-/* Scale in brackets after a value: muted at the human scale 1, accented otherwise. */
 .ew-scale {
   display: inline-flex;
   flex: 0 0 2.6em;

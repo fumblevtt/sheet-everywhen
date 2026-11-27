@@ -10,7 +10,6 @@ const showModal = (dialog: HTMLDialogElement | null) => {
 
 export type Purchase = { item: string; cost: number; modifier: number };
 
-/** Below the Credit Rating an item needs no roll; at or above it, roll 2d6 + CR − cost. */
 export function PurchaseDialog({
   credit,
   onRoll,

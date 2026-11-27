@@ -65,8 +65,6 @@
   "difficulty.moderate": "Moderate",
   "difficulty.tough": "Tough",
   "difficulty.veryEasy": "Very easy",
-  "error.roll": "{what} could not be rolled.",
-  "error.rollWithReason": "{what} could not be rolled: {reason}",
   "notes.boons": "Boons",
   "notes.flaws": "Flaws",
   "notes.gear": "Gear",

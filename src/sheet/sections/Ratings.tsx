@@ -12,7 +12,6 @@ import {
   type StartRoll,
 } from '../fields';
 
-/** Only these abilities have a scale; melee and ranged follow the attribute's. */
 const isScaled = (key: string): key is ScaleKey =>
   key === 'initiative' || key === 'defence' || ATTRIBUTES.some((attribute) => attribute === key);
 
@@ -86,7 +85,6 @@ function RatingCard<K extends string>({
   );
 }
 
-/** Combat abilities roll with agility, except initiative: the priority roll uses mind. */
 const combatDraft = (key: CombatKey): Draft => ({
   attribute: key === 'initiative' ? 'mind' : 'agility',
   ability: `combat:${key}`,

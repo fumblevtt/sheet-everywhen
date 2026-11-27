@@ -10,10 +10,8 @@ export type SectionProps = {
   readOnly: boolean;
 };
 
-/** What a core roll adds to the attribute: a combat ability or a career row. */
 export type AbilityRef = `combat:${CombatKey}` | `career:${number}` | '';
 
-/** The roll dialog's starting choices. */
 export type Draft = { attribute: AttributeKey | ''; ability: AbilityRef };
 export type StartRoll = (draft: Draft) => void;
 
@@ -93,7 +91,6 @@ export function NumberInput({
   );
 }
 
-/** A scale in brackets after a value, as the book writes it: 3 (2). Highlighted above 1. */
 export function ScaleInput({ value, onChange, disabled, label }: InputProps<number>) {
   return (
     <span className={`ew-scale ${value === 1 ? '' : 'ew-scale--on'}`}>
@@ -111,7 +108,6 @@ export function ScaleInput({ value, onChange, disabled, label }: InputProps<numb
   );
 }
 
-/** A labelled text area filling its card. */
 export function NoteCard({
   title,
   value,

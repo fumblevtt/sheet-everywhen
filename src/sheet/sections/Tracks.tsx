@@ -45,7 +45,6 @@ function DamageTrack({
   name: 'lifeblood' | 'resolve';
   track: Track;
   max: number;
-  /** The attribute added to 10 for the maximum. */
   attribute: AttributeKey;
   data: EverywhenSheetData;
   setTrack: (update: (track: Track, max: number) => Track) => void;

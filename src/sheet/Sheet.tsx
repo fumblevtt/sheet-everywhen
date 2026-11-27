@@ -29,43 +29,25 @@ export function EverywhenSheet({ data, onChange, roll, readOnly }: SheetProps<Ev
   const t = useLocalize();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [purchasing, setPurchasing] = useState(false);
-  const [rollError, setRollError] = useState('');
-
-  async function attempt(what: string, run: () => Promise<unknown>) {
-    setRollError('');
-    try {
-      await run();
-    } catch (error) {
-      setRollError(
-        error instanceof Error
-          ? t('error.rollWithReason', { what, reason: error.message })
-          : t('error.roll', { what }),
-      );
-    }
-  }
 
   const rollCore = ({ label, modifier, net }: CoreRoll) => {
     const rollData: CoreRollData = { kind: 'core', modifier };
-    void attempt(label, () => roll({ formula: coreFormula(net, modifier), label, data: rollData }));
+    void roll({ formula: coreFormula(net, modifier), label, data: rollData });
   };
 
   const rollDamage: RollDamage = (label, kind, text) => {
     const parsed = parseDamage(text);
     if (!parsed) return;
     const rollData: DamageRollData = { kind, ...parsed };
-    void attempt(label, () =>
-      roll({ formula: damageFormula(parsed.step, parsed.modifier), label, data: rollData }),
-    );
+    void roll({ formula: damageFormula(parsed.step, parsed.modifier), label, data: rollData });
   };
 
-  /** A success spends the excess cost (one less on a Mighty Success); a failure leaves it to the player. */
   const rollPurchase = ({ item, cost, modifier }: Purchase) => {
     const credit = data.credit;
     const rollData: PurchaseRollData = { kind: 'purchase', credit, cost, modifier };
     const total = purchaseModifier(rollData);
     const label = item ? t('roll.purchaseItem', { item }) : t('roll.purchase');
-    void attempt(label, async () => {
-      const result = await roll({ formula: coreFormula(0, total), label, data: rollData });
+    void roll({ formula: coreFormula(0, total), label, data: rollData }).then((result) => {
       const loss = creditLoss(coreOutcome(result.total, total), excessCost(credit, cost));
       if (loss) onChange((sheet) => ({ ...sheet, credit: sheet.credit - loss }));
     });
@@ -169,15 +151,6 @@ export function EverywhenSheet({ data, onChange, roll, readOnly }: SheetProps<Ev
           className="ew-notes"
         />
       </article>
-
-      {rollError && (
-        <p
-          className="ew-error"
-          role="alert"
-        >
-          {rollError}
-        </p>
-      )}
 
       {purchasing && (
         <PurchaseDialog
