@@ -63,10 +63,7 @@ export function EverywhenSheet({ data, onChange, roll, readOnly }: SheetProps<Ev
 
   return (
     <div className="ew-sheet">
-      <article
-        className="ew-page"
-        aria-label={t('sheet.page', { page: 1 })}
-      >
+      <article className="ew-page">
         <header className="ew-header">
           <span
             className="ew-wordmark"
@@ -126,6 +123,11 @@ export function EverywhenSheet({ data, onChange, roll, readOnly }: SheetProps<Ev
           </div>
         </div>
 
+        <NoteCard
+          {...note('notes')}
+          className="ew-notes"
+        />
+
         <footer className="ew-reference">
           <ol aria-label={t('reference.difficulty')}>
             {DIFFICULTIES.map(([key, value]) => (
@@ -140,16 +142,6 @@ export function EverywhenSheet({ data, onChange, roll, readOnly }: SheetProps<Ev
             ))}
           </ol>
         </footer>
-      </article>
-
-      <article
-        className="ew-page"
-        aria-label={t('sheet.page', { page: 2 })}
-      >
-        <NoteCard
-          {...note('notes')}
-          className="ew-notes"
-        />
       </article>
 
       {purchasing && (

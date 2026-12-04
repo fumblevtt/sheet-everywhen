@@ -38,8 +38,6 @@
 }
 
 .ew-sheet {
-  display: grid;
-  gap: 24px;
   padding: 4px;
   font-size: 15px;
 }
@@ -744,8 +742,8 @@
   min-height: 84px;
 }
 
-.ew-notes {
-  min-height: 640px;
+.ew-notes textarea {
+  min-height: 200px;
 }
 
 .ew-sr-only {
